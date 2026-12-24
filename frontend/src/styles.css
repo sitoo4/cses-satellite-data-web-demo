@@ -469,6 +469,7 @@ button:disabled {
 }
 
 .demo-preview .plot-image {
+  align-self: center;
   height: auto;
 }
 
