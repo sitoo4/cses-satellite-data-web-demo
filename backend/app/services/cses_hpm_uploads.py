@@ -1039,15 +1039,16 @@ def interactive_orbit_html(payload: dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CSES HPM 交互轨道图</title>
   <style>
-    body {{ margin: 0; background: #f4ecd8; color: #211c16; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }}
+    body {{ margin: 0; height: 100vh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); background: #f4ecd8; color: #211c16; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }}
     header {{ display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 2px solid #2a2923; }}
     h1 {{ margin: 0; font-size: 18px; }}
     button {{ border: 2px solid #2a2923; background: #c88b2d; padding: 8px 12px; font-weight: 700; }}
-    .stage {{ position: relative; height: calc(100vh - 64px); min-height: 520px; }}
+    .stage {{ position: relative; min-height: 0; }}
     canvas {{ width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }}
     .readout, .legend {{ position: absolute; background: rgba(244,236,216,.9); border: 1px solid #2a2923; padding: 8px; font-size: 12px; line-height: 1.45; }}
-    .readout {{ left: 12px; top: 12px; min-width: 260px; }}
+    .readout {{ left: 12px; top: 12px; box-sizing: border-box; width: 278px; max-width: calc(100% - 24px); }}
     .legend {{ right: 12px; top: 12px; }}
+    @media (max-width: 640px) {{ .readout {{ top: auto; bottom: 12px; }} }}
   </style>
 </head>
 <body>

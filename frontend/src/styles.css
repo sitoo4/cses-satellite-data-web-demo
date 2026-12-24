@@ -943,3 +943,9 @@ button:disabled {
     min-width: 58px;
   }
 }
+
+@media (max-width: 540px) {
+  .demo-preview .plot-frame {
+    min-height: 560px;
+  }
+}
