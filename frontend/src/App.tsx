@@ -476,7 +476,7 @@ function FeatureStatisticsPanel({ statistics, loading }: { statistics: FeatureSt
             {statistics.artifacts?.statistics_json ? <DownloadControl href={artifactDownloadHref(statistics.artifacts.statistics_json)} label="导出统计 JSON" /> : null}
             {statistics.artifacts?.statistics_summary_csv ? <DownloadControl href={artifactDownloadHref(statistics.artifacts.statistics_summary_csv)} label="导出统计 CSV" /> : null}
           </div>
-          {statistics.warnings.length ? <p className="statistics-warning">warning: {statistics.warnings.join("; ")}</p> : null}
+          {!IS_STATIC_DEMO && statistics.warnings.length > 0 ? <p className="statistics-warning">warning: {statistics.warnings.join("; ")}</p> : null}
         </>
       )}
     </aside>

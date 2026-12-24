@@ -372,6 +372,7 @@ describe("App static public demo workflow", () => {
     expect(screen.getByRole("button", { name: "频谱图" })).toHaveAttribute("title", "涉及其他数据，demo 版本不支持展示");
     expect(document.querySelector(".crop-label-cell")).toHaveAttribute("title", "demo 版本不支持裁剪功能");
     expect(document.querySelector(".crop-export-row")).toHaveAttribute("title", "sorry！下载达咩哦");
+    expect(screen.queryByText(/warning: static_demo_sanitized_downsampled_visualization_only/)).not.toBeInTheDocument();
     const staticExportButton = screen.getByRole("button", { name: "export" });
     expect(staticExportButton).toBeDisabled();
     expect(staticExportButton).toHaveAttribute("title", "sorry！下载达咩哦");
@@ -443,7 +444,7 @@ function staticStatisticsPayload() {
     quality_flag_statistics: { "/FLAG_MT": { status: "ok", value_counts: { "0": 280, "1": 20 }, total_count: 300 } },
     per_file_statistics: [],
     per_segment_statistics: [],
-    warnings: [],
+    warnings: ["static_demo_sanitized_downsampled_visualization_only"],
     errors: [],
     generated_at: "2026-06-09T00:00:00Z",
     artifacts: {
