@@ -251,7 +251,7 @@ export default function App() {
       {error ? <div className="notice" role="alert">{error}</div> : null}
 
       <section className="console-frame">
-        <section className="control-row">
+        <section className={IS_STATIC_DEMO ? "control-row compact-controls" : "control-row"}>
           <div className="label-cell range-label-cell">数据<br />范围</div>
           <div className="range-box">
             {session ? (
@@ -263,10 +263,12 @@ export default function App() {
                 <div className="range-line">
                   <strong>{session.display_time_range?.end ?? session.merged_time_range.end ?? "时间不可解析"}</strong>
                 </div>
-                <small>
-                  <span className="range-meta-line">{session.segments.length} 个连续时间段 · {session.plot_groups?.length ?? session.segments.length} 个绘图组</span>
-                  <span className="range-meta-line">去重后 {session.sample_count} 个样本 · 北京时间</span>
-                </small>
+                {!IS_STATIC_DEMO && (
+                  <small>
+                    <span className="range-meta-line">{session.segments.length} 个连续时间段 · {session.plot_groups?.length ?? session.segments.length} 个绘图组</span>
+                    <span className="range-meta-line">去重后 {session.sample_count} 个样本 · 北京时间</span>
+                  </small>
+                )}
               </>
             ) : (
               <span>上传 H5 文件后显示后端解析的时间范围</span>
@@ -274,10 +276,12 @@ export default function App() {
           </div>
           <div className="label-cell crop-label-cell" title={IS_STATIC_DEMO ? STATIC_CROP_DISABLED_REASON : undefined}>
             <strong>裁剪区</strong>
-            <small>
-              <span>裁剪范围为可用时间段</span>
-              <span>按北京时间选择</span>
-            </small>
+            {!IS_STATIC_DEMO && (
+              <small>
+                <span>裁剪范围为可用时间段</span>
+                <span>按北京时间选择</span>
+              </small>
+            )}
           </div>
           <div className="crop-box">
             {session?.crop_options && cropStart && cropEnd ? (
@@ -290,29 +294,21 @@ export default function App() {
                 onChange={updateCrop}
               />
             ) : null}
-            <div className="crop-export-row" title={IS_STATIC_DEMO ? STATIC_DOWNLOAD_DISABLED_REASON : undefined}>
-              <span className="crop-export-label">{IS_STATIC_DEMO ? "下载 demo 统计结果" : "按当前裁剪后的数据范围导出"}</span>
-              <select value={exportFormat} onChange={(event) => setExportFormat(event.target.value as ExportFormat)}>
-                {IS_STATIC_DEMO ? (
-                  <>
-                    <option value="csv">csv</option>
-                    <option value="dat">dat</option>
-                    <option value="h5">h5</option>
-                  </>
-                ) : (
-                  <>
-                    <option value="csv">csv</option>
-                    <option value="dat">dat</option>
-                    <option value="h5">h5</option>
-                    <option value="cdf" disabled>cdf TODO</option>
-                  </>
-                )}
-              </select>
-              <button type="button" title={IS_STATIC_DEMO ? STATIC_DOWNLOAD_DISABLED_REASON : undefined} disabled={IS_STATIC_DEMO} onClick={() => void exportData()}>
-                {loading === "export" ? <Loader2 size={16} aria-hidden="true" /> : <Save size={16} aria-hidden="true" />}
-                export
-              </button>
-            </div>
+            {!IS_STATIC_DEMO && (
+              <div className="crop-export-row">
+                <span className="crop-export-label">按当前裁剪后的数据范围导出</span>
+                <select value={exportFormat} onChange={(event) => setExportFormat(event.target.value as ExportFormat)}>
+                  <option value="csv">csv</option>
+                  <option value="dat">dat</option>
+                  <option value="h5">h5</option>
+                  <option value="cdf" disabled>cdf TODO</option>
+                </select>
+                <button type="button" onClick={() => void exportData()}>
+                  {loading === "export" ? <Loader2 size={16} aria-hidden="true" /> : <Save size={16} aria-hidden="true" />}
+                  export
+                </button>
+              </div>
+            )}
           </div>
           <button className="start-button" type="button" onClick={() => void startPlot()}>
             {loading === "plot" ? <Loader2 size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}

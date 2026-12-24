@@ -362,6 +362,27 @@ button:disabled {
   background: #fff8e9;
 }
 
+.compact-controls .crop-label-cell {
+  grid-template-rows: auto;
+  gap: 0;
+}
+
+.compact-controls .crop-label-cell strong {
+  grid-row: auto;
+}
+
+.compact-controls .crop-selectors {
+  gap: 4px;
+}
+
+.compact-controls .crop-selector {
+  padding-block: 2px;
+}
+
+.compact-controls .crop-selector select {
+  height: 28px;
+}
+
 .crop-export-row {
   display: flex;
   flex-wrap: wrap;

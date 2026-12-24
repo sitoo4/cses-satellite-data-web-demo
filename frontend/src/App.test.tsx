@@ -371,14 +371,10 @@ describe("App static public demo workflow", () => {
     expect(screen.getByText("当前为 demo，不提供运行日志服务")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "频谱图" })).toHaveAttribute("title", "涉及其他数据，demo 版本不支持展示");
     expect(document.querySelector(".crop-label-cell")).toHaveAttribute("title", "demo 版本不支持裁剪功能");
-    expect(document.querySelector(".crop-export-row")).toHaveAttribute("title", "sorry！下载达咩哦");
+    expect(document.querySelector(".range-meta-line")).not.toBeInTheDocument();
+    expect(document.querySelector(".crop-label-cell small")).not.toBeInTheDocument();
+    expect(document.querySelector(".crop-export-row")).not.toBeInTheDocument();
     expect(screen.queryByText(/warning: static_demo_sanitized_downsampled_visualization_only/)).not.toBeInTheDocument();
-    const staticExportButton = screen.getByRole("button", { name: "export" });
-    expect(staticExportButton).toBeDisabled();
-    expect(staticExportButton).toHaveAttribute("title", "sorry！下载达咩哦");
-    const staticExportSelect = document.querySelector(".crop-export-row select") as HTMLSelectElement;
-    expect(staticExportSelect).not.toBeDisabled();
-    expect(Array.from(staticExportSelect.options).map((option) => option.value)).toEqual(["csv", "dat", "h5"]);
     expect(screen.queryByRole("link", { name: "导出统计 JSON" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "导出统计 CSV" })).not.toBeInTheDocument();
     expect(screen.getByText("导出统计 JSON")).toHaveAttribute("title", "sorry！下载达咩哦");
