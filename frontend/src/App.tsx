@@ -3,7 +3,7 @@ import { Download, FileUp, Image as ImageIcon, Loader2, Play, Rotate3D, Save } f
 
 import { api, artifactDownloadUrl, artifactUrl, publicAssetUrl, type CropSelectDefault, type CropSelectOptions, type ExportPayload, type FeatureStatisticsPayload, type NumericStats, type PlotPayload, type SegmentRange, type UploadSessionPayload, type UploadedFileRecord } from "./api";
 
-type PlotType = "magnetic" | "orbit" | "spectrogram";
+type PlotType = "magnetic" | "orbit";
 type ExportFormat = "csv" | "dat" | "h5" | "cdf" | "json" | "manifest";
 type CropSide = "start" | "end";
 
@@ -33,7 +33,7 @@ export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [staticSummary, setStaticSummary] = useState<StaticDemoSummary | null>(null);
   const [session, setSession] = useState<UploadSessionPayload | null>(null);
-  const [plot, setPlot] = useState<PlotPayload | null>(null);
+  const [generatedPlot, setPlot] = useState<PlotPayload | null>(null);
   const [statistics, setStatistics] = useState<FeatureStatisticsPayload | null>(null);
   const [exportResult, setExportResult] = useState<ExportPayload | null>(null);
   const [selectedPlot, setSelectedPlot] = useState<PlotType>("magnetic");
@@ -69,7 +69,6 @@ export default function App() {
         setStatistics(stats);
         setCropStart(summary.session.crop_options?.start.default ?? null);
         setCropEnd(summary.session.crop_options?.end.default ?? null);
-        setPlot(staticPlotPayload("magnetic", summary));
       } catch (err) {
         if (!ignore) {
           setError(errorMessage(err));
@@ -86,6 +85,7 @@ export default function App() {
     };
   }, []);
 
+  const plot = staticSummary ? staticPlotPayload(selectedPlot, staticSummary) : generatedPlot;
   const modeLabel = IS_STATIC_DEMO ? "DEMO" : session ? (session.mode === "single" ? "SINGLE FILE" : "BATCH") : "READY";
   const cropDisabled = IS_STATIC_DEMO || !session?.crop_enabled;
   const runLog = useMemo(() => session?.run_log ?? [], [session]);
@@ -129,17 +129,8 @@ export default function App() {
       setError("请先上传 H5 文件");
       return;
     }
-    if (selectedPlot === "spectrogram") {
-      setError(SPECTROGRAM_DISABLED_REASON);
-      return;
-    }
     if (IS_STATIC_DEMO) {
       setError("");
-      if (!staticSummary) {
-        setError("静态 demo 数据尚未加载完成");
-        return;
-      }
-      setPlot(staticPlotPayload(selectedPlot, staticSummary));
       return;
     }
     setLoading("plot");

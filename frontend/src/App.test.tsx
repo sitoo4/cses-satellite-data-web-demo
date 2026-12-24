@@ -362,6 +362,12 @@ describe("App static public demo workflow", () => {
     expect(screen.getAllByText("2000-12-17 07:55").length).toBeGreaterThan(0);
     expect(document.body).not.toHaveTextContent("2023-04-20");
     expect(screen.getByRole("img", { name: "demo magnetic" })).toHaveAttribute("src", expect.stringContaining("demo_data/magnetic_overview.png"));
+    fireEvent.click(screen.getByRole("button", { name: "轨道图" }));
+    expect(screen.getByTitle("交互轨道图")).toHaveAttribute("src", expect.stringContaining("demo_data/orbit_demo.html"));
+    expect(screen.queryByRole("img", { name: "demo magnetic" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "磁场图" }));
+    expect(screen.getByRole("img", { name: "demo magnetic" })).toHaveAttribute("src", expect.stringContaining("demo_data/magnetic_overview.png"));
+    expect(screen.queryByTitle("交互轨道图")).not.toBeInTheDocument();
     expect(screen.getByText("当前为 demo，不提供运行日志服务")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "频谱图" })).toHaveAttribute("title", "涉及其他数据，demo 版本不支持展示");
     expect(document.querySelector(".crop-label-cell")).toHaveAttribute("title", "demo 版本不支持裁剪功能");
