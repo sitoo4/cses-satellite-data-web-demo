@@ -364,6 +364,7 @@ describe("App static public demo workflow", () => {
     expect(screen.getByRole("img", { name: "demo magnetic" })).toHaveAttribute("src", expect.stringContaining("demo_data/magnetic_overview.png"));
     fireEvent.click(screen.getByRole("button", { name: "轨道图" }));
     expect(screen.getByTitle("交互轨道图")).toHaveAttribute("src", expect.stringContaining("demo_data/orbit_demo.html"));
+    expect(screen.getByTitle("交互轨道图")).toHaveAttribute("scrolling", "no");
     expect(screen.queryByRole("img", { name: "demo magnetic" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "磁场图" }));
     expect(screen.getByRole("img", { name: "demo magnetic" })).toHaveAttribute("src", expect.stringContaining("demo_data/magnetic_overview.png"));

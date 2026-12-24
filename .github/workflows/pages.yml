@@ -39,6 +39,7 @@ jobs:
         env:
           VITE_BASE_PATH: /cses-satellite-data-web-demo/
           VITE_DEMO_STATIC: "true"
+          VITE_DEMO_REVISION: ${{ github.sha }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

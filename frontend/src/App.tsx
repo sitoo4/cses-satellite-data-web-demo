@@ -358,7 +358,11 @@ function PlotArtifact({ plot }: { plot: PlotPayload }) {
   }
   const url = artifactHref(plot.artifact);
   if (plot.artifact.media_type === "text/html") {
-    return <iframe className="plot-frame" src={url} title="交互轨道图" />;
+    const frameUrl = new URL(url, document.baseURI);
+    if (IS_STATIC_DEMO && import.meta.env.VITE_DEMO_REVISION) {
+      frameUrl.searchParams.set("v", import.meta.env.VITE_DEMO_REVISION);
+    }
+    return <iframe className="plot-frame" src={frameUrl.href} scrolling={IS_STATIC_DEMO ? "no" : undefined} title="交互轨道图" />;
   }
   return <img className="plot-image" src={url} alt={plot.artifact.label ?? "生成图像"} />;
 }
