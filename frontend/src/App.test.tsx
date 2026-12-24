@@ -375,10 +375,9 @@ describe("App static public demo workflow", () => {
     expect(document.querySelector(".crop-label-cell small")).not.toBeInTheDocument();
     expect(document.querySelector(".crop-export-row")).not.toBeInTheDocument();
     expect(screen.queryByText(/warning: static_demo_sanitized_downsampled_visualization_only/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "导出统计 JSON" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "导出统计 CSV" })).not.toBeInTheDocument();
-    expect(screen.getByText("导出统计 JSON")).toHaveAttribute("title", "sorry！下载达咩哦");
-    expect(screen.getByText("导出统计 CSV")).toHaveAttribute("title", "sorry！下载达咩哦");
+    for (const label of ["Segment", "样本去重", "导出统计 JSON", "导出统计 CSV"]) {
+      expect(screen.queryByText(label)).not.toBeInTheDocument();
+    }
     expect(screen.queryByRole("link", { name: "导出当前图像" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "上传文件" }));
     expect(screen.getByRole("alert")).toHaveTextContent("当前为 demo，脱敏数据已准备，不支持上传");

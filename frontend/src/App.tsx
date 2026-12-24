@@ -388,8 +388,12 @@ function FeatureStatisticsPanel({ statistics, loading }: { statistics: FeatureSt
               }
             />
             <StatItem label="样本数" value={String(statistics.processing_summary.final_sample_count)} />
-            <StatItem label="Segment" value={String(statistics.processing_summary.segment_count)} />
-            <StatItem label="样本去重" value={String(statistics.processing_summary.duplicate_time_removed_count)} />
+            {!IS_STATIC_DEMO && (
+              <>
+                <StatItem label="Segment" value={String(statistics.processing_summary.segment_count)} />
+                <StatItem label="样本去重" value={String(statistics.processing_summary.duplicate_time_removed_count)} />
+              </>
+            )}
             <StatItem label="采样中位数" value={numberLabel(statistics.overall_statistics.sampling?.cadence_median_seconds, "s")} />
             <StatItem label="数据类型" value={displayProductType(statistics.product_type_status)} />
           </div>
@@ -468,26 +472,21 @@ function FeatureStatisticsPanel({ statistics, loading }: { statistics: FeatureSt
               </tbody>
             </table>
           </div>
-          <div className="statistics-downloads" title={IS_STATIC_DEMO ? STATIC_DOWNLOAD_DISABLED_REASON : undefined}>
-            {statistics.artifacts?.statistics_json ? <DownloadControl href={artifactDownloadHref(statistics.artifacts.statistics_json)} label="导出统计 JSON" /> : null}
-            {statistics.artifacts?.statistics_summary_csv ? <DownloadControl href={artifactDownloadHref(statistics.artifacts.statistics_summary_csv)} label="导出统计 CSV" /> : null}
-          </div>
+          {!IS_STATIC_DEMO && (
+            <div className="statistics-downloads">
+              {statistics.artifacts?.statistics_json && (
+                <a href={artifactDownloadHref(statistics.artifacts.statistics_json)} download>导出统计 JSON</a>
+              )}
+              {statistics.artifacts?.statistics_summary_csv && (
+                <a href={artifactDownloadHref(statistics.artifacts.statistics_summary_csv)} download>导出统计 CSV</a>
+              )}
+            </div>
+          )}
           {!IS_STATIC_DEMO && statistics.warnings.length > 0 ? <p className="statistics-warning">warning: {statistics.warnings.join("; ")}</p> : null}
         </>
       )}
     </aside>
   );
-}
-
-function DownloadControl({ href, label }: { href: string; label: string }) {
-  if (IS_STATIC_DEMO) {
-    return (
-      <span className="download-disabled" title={STATIC_DOWNLOAD_DISABLED_REASON}>
-        {label}
-      </span>
-    );
-  }
-  return <a href={href} download>{label}</a>;
 }
 
 function StatItem({ label, value, className = "" }: { label: string; value: ReactNode; className?: string }) {
