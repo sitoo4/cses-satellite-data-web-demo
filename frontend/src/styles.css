@@ -440,6 +440,38 @@ button:disabled {
   background: #f4ecd8;
 }
 
+.demo-preview {
+  min-height: 0;
+}
+
+.demo-preview .preview-area {
+  height: auto;
+  padding-bottom: 6px;
+}
+
+.demo-preview .statistics-panel {
+  align-self: start;
+  padding-bottom: 4px;
+}
+
+.demo-preview .statistics-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.demo-preview .statistics-table :is(th, td) {
+  padding-block: 3px;
+}
+
+.demo-preview .plot-preview-stage {
+  min-height: 0;
+  align-items: end;
+}
+
+.demo-preview .plot-image {
+  height: auto;
+}
+
 .plot-buttons {
   position: absolute;
   top: 12px;

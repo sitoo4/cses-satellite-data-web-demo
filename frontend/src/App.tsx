@@ -316,7 +316,7 @@ export default function App() {
           </button>
         </section>
 
-        <section className="preview-shell">
+        <section className={IS_STATIC_DEMO ? "preview-shell demo-preview" : "preview-shell"}>
           <div className="plot-buttons" aria-label="图像类型">
             <button className={selectedPlot === "magnetic" ? "selected" : ""} type="button" onClick={() => setSelectedPlot("magnetic")}>
               <ImageIcon size={16} aria-hidden="true" />
