@@ -507,14 +507,17 @@ button:disabled {
 
 .statistics-panel {
   min-width: 0;
-  max-height: clamp(300px, 64vh, 760px);
-  overflow: auto;
   align-self: stretch;
   padding: 12px;
   border: 2px solid #2a2923;
   background: #fff8e9;
   color: #211c16;
   font-size: 0.82rem;
+}
+
+.scrollable-statistics {
+  max-height: clamp(300px, 64vh, 760px);
+  overflow: auto;
 }
 
 .statistics-panel h2 {
@@ -884,7 +887,7 @@ button:disabled {
     padding-top: 18px;
   }
 
-  .statistics-panel {
+  .scrollable-statistics {
     max-height: none;
   }
 

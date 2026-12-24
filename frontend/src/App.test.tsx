@@ -375,7 +375,7 @@ describe("App static public demo workflow", () => {
     expect(document.querySelector(".crop-label-cell small")).not.toBeInTheDocument();
     expect(document.querySelector(".crop-export-row")).not.toBeInTheDocument();
     expect(screen.queryByText(/warning: static_demo_sanitized_downsampled_visualization_only/)).not.toBeInTheDocument();
-    for (const label of ["Segment", "样本去重", "导出统计 JSON", "导出统计 CSV"]) {
+    for (const label of ["Segment", "样本去重", "采样中位数", "数据类型", "导出统计 JSON", "导出统计 CSV"]) {
       expect(screen.queryByText(label)).not.toBeInTheDocument();
     }
     expect(screen.queryByRole("link", { name: "导出当前图像" })).not.toBeInTheDocument();

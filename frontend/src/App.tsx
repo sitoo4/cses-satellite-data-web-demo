@@ -370,7 +370,7 @@ function FeatureStatisticsPanel({ statistics, loading }: { statistics: FeatureSt
   const positionVariables = statistics?.overall_statistics.position?.variables ?? {};
   const quality = statistics?.quality_flag_statistics ?? statistics?.overall_statistics.quality_flags ?? {};
   return (
-    <aside className="statistics-panel">
+    <aside className={IS_STATIC_DEMO ? "statistics-panel" : "statistics-panel scrollable-statistics"}>
       <h2>统计分析</h2>
       {!statistics ? (
         <p className="statistics-empty">{loading ? "统计生成中..." : "点击 start 后按当前裁剪范围统计去重排序后的数据"}</p>
@@ -392,10 +392,10 @@ function FeatureStatisticsPanel({ statistics, loading }: { statistics: FeatureSt
               <>
                 <StatItem label="Segment" value={String(statistics.processing_summary.segment_count)} />
                 <StatItem label="样本去重" value={String(statistics.processing_summary.duplicate_time_removed_count)} />
+                <StatItem label="采样中位数" value={numberLabel(statistics.overall_statistics.sampling?.cadence_median_seconds, "s")} />
+                <StatItem label="数据类型" value={displayProductType(statistics.product_type_status)} />
               </>
             )}
-            <StatItem label="采样中位数" value={numberLabel(statistics.overall_statistics.sampling?.cadence_median_seconds, "s")} />
-            <StatItem label="数据类型" value={displayProductType(statistics.product_type_status)} />
           </div>
           {primaryMagnetic ? (
             <div className="statistics-block magnetic-statistics-block">
